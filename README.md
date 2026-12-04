@@ -39,10 +39,22 @@ robots.txt, sitemap.xml, site.webmanifest
 
 ## Publish
 
-The site is static, so any host works. With **GitHub Pages**: repository **Settings → Pages →
-Build and deployment → Deploy from a branch → `main` / `(root)`**. Once `claucleaningcorp.com`
-is registered, add it under **Custom domain** and point the domain's DNS to GitHub Pages.
-`.nojekyll` makes Pages serve the files exactly as they are.
+The site is served by **GitHub Pages** (repository **Settings → Pages → Deploy from a branch →
+`main` / `(root)`**) on the custom domain **https://claucleaningcorp.com** (no www). The `CNAME`
+file holds the domain; do not delete it. `.nojekyll` makes Pages serve the files exactly as they are.
+
+The domain is registered on Cloudflare and its DNS is there:
+
+| Type  | Name | Content                | Proxy    |
+|-------|------|------------------------|----------|
+| A     | @    | 185.199.108.153        | DNS only |
+| A     | @    | 185.199.109.153        | DNS only |
+| A     | @    | 185.199.110.153        | DNS only |
+| A     | @    | 185.199.111.153        | DNS only |
+| CNAME | www  | dijova.github.io       | DNS only |
+
+GitHub Pages redirects `www` to the bare domain and http to https (**Enforce HTTPS** in Settings → Pages).
+GitHub Pages ignores `.htaccess`; it is kept only in case the site moves to an Apache host.
 
 ## Workflow
 
