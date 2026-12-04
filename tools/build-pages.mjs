@@ -486,7 +486,12 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 
 // ---------- sitemap.xml ----------
 const today = new Date().toISOString().slice(0, 10);
-const entry = (path, priority, bilingual = true) => {
+// Own photos listed as image entries so Google Images can find them (stock photos are left out).
+const galleryImages = [...new Set(GALLERY.filter((g) => g.type !== 'video').flatMap((g) => (g.type === 'before-after' ? [g.before, g.after] : [g.src])))]
+    .filter((s) => s && !/^https?:/.test(s));
+const imageTags = (images) => images.map((s) => `
+    <image:image><image:loc>${SITE}/${s}</image:loc></image:image>`).join('');
+const entry = (path, priority, bilingual = true, images = []) => {
     const en = path === 'privacy.html' ? `${SITE}/privacy.html` : abs('en', path);
     const es = abs('es', path);
     return [[en, priority], ...(bilingual ? [[es, Math.max(0.4, priority - 0.1).toFixed(1)]] : [])].map(([loc, pr]) => `  <url>
@@ -495,16 +500,16 @@ const entry = (path, priority, bilingual = true) => {
     <xhtml:link rel="alternate" hreflang="es" href="${es}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>` : ''}
     <lastmod>${today}</lastmod>
-    <priority>${pr}</priority>
+    <priority>${pr}</priority>${imageTags(images)}
   </url>`).join('\n');
 };
 const featured = new Set(SERVICES.filter((s) => s.featured).map((s) => s.slug));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${entry('', 1.0)}
 ${SERVICES.map((s) => entry(`services/${s.slug}/`, featured.has(s.slug) ? 0.9 : 0.8)).join('\n')}
 ${entry('clients/', 0.8)}
-${entry('gallery/', 0.7)}
+${entry('gallery/', 0.7, true, galleryImages)}
 ${entry('service-areas/', 0.8)}
 ${CITY_LIST.map((c) => entry(`service-areas/${citySlug(c)}/`, 0.7)).join('\n')}
 ${entry('privacy.html', 0.3, false)}
