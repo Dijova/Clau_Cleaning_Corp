@@ -18,6 +18,10 @@
 .hol-orn svg { display: block; width: 100%; height: auto; overflow: visible; }
 @keyframes hol-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 
+/* Pine and holly corner branch */
+.hol-sprig { position: absolute; top: var(--header-h); right: 0; width: min(440px, 36vw); pointer-events: none; z-index: 0; }
+.hol-sprig svg { display: block; width: 100%; height: auto; }
+
 /* Gold sparkles in the hero */
 .hol-sparkles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
@@ -30,6 +34,7 @@
 
 @media (max-width: 760px) {
     .hol-orn { width: 38px; }
+    .hol-sprig { display: none; }
     .hol-orn.hide-sm { display: none; }
     .hol-greeting { font-size: .82rem; }
 }

@@ -1,9 +1,9 @@
 /* Holiday theme (temporary). Edit HOLIDAY below; outside the dates nothing loads.
-   Preview a look with ?holiday=garland,bow,ornaments,sparkles,greeting (or ?holiday=off). */
+   Preview a look with ?holiday=garland,bow,ornaments,sprig,sparkles,greeting (or ?holiday=off). */
 (function () {
     'use strict';
-    var HOLIDAY = { from: '2026-12-01', until: '2027-01-07', garland: false, bow: true, ornaments: true, sparkles: true, greeting: false };
-    var KEYS = ['garland', 'bow', 'ornaments', 'sparkles', 'greeting'];
+    var HOLIDAY = { from: '2026-12-01', until: '2027-01-07', garland: false, bow: true, ornaments: false, sprig: true, sparkles: true, greeting: false };
+    var KEYS = ['garland', 'bow', 'ornaments', 'sprig', 'sparkles', 'greeting'];
 
     var q = new URLSearchParams(location.search).get('holiday');
     if (q) {
@@ -108,6 +108,51 @@
         h.insertBefore(box, h.firstChild);
     }
 
+
+    // Pine and holly branch in the top-right corner of the hero.
+    function sprig() {
+        var h = hero();
+        if (!h) return;
+        var box = document.createElement('div');
+        box.className = 'hol-sprig';
+        var m = '';
+        // Pine branches: a stem with needles on both sides.
+        function branch(x1, y1, x2, y2, col) {
+            var out = '<path d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + '" stroke="#5B4326" stroke-width="3" stroke-linecap="round"/>';
+            var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+            var seed = Math.round(x1 * 7 + y2 * 13);
+            function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+            var shades = [col, '#5DAA66', '#86BC42'];
+            for (var t = 6; t < len; t += 4.2) {
+                var px = x1 + ux * t, py = y1 + uy * t, base = 25 - 15 * (t / len);
+                [1, -1].forEach(function (sd) {
+                    var nl = base * (.75 + rnd() * .45), fw = .35 + rnd() * .35, sp = .85 + rnd() * .25;
+                    var ax = px + (-uy * sd * sp + ux * fw) * nl, ay = py + (ux * sd * sp + uy * fw) * nl;
+                    var mx = px + (-uy * sd * sp * .5 + ux * fw * .3) * nl + (rnd() - .5) * 3, my = py + (ux * sd * sp * .5 + uy * fw * .3) * nl + (rnd() - .5) * 3;
+                    out += '<path d="M' + px.toFixed(1) + ' ' + py.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + ax.toFixed(1) + ' ' + ay.toFixed(1) + '" fill="none" stroke="' + shades[Math.floor(rnd() * 3)] + '" stroke-width="' + (1.6 + rnd()).toFixed(1) + '" stroke-linecap="round"/>';
+                });
+            }
+            return out;
+        }
+        m += branch(345, -5, 120, 55, '#3E9A58') + branch(345, 0, 175, 150, '#4CA562') + branch(345, -5, 235, 25, '#3E9A58') + branch(340, 20, 290, 195, '#4CA562') + branch(250, 30, 200, 105, '#3E9A58');
+        // Holly leaves and berries.
+        function leaf(x, y, r) {
+            return '<path transform="translate(' + x + ' ' + y + ') rotate(' + r + ')" d="M0 0 C6 -6 10 -4 14 -9 C15 -3 20 -2 24 -6 C25 0 30 1 34 0 C30 1 25 2 24 6 C20 2 15 3 14 9 C10 4 6 6 0 0Z" fill="#2F8F4E" stroke="#0F3D25" stroke-width="1"/>';
+        }
+        m += leaf(258, 92, 150) + leaf(262, 96, 200) + leaf(258, 92, 95);
+        [[255, 86, 7], [266, 92, 6.5], [252, 99, 6]].forEach(function (b) {
+            m += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#B3262E"/><circle cx="' + (b[0] - 2) + '" cy="' + (b[1] - 2) + '" r="1.8" fill="rgba(255,255,255,.6)"/>';
+        });
+        // Two small gold baubles tucked in the branch.
+        [[200, 112, 11], [300, 150, 9]].forEach(function (b) {
+            m += '<rect x="' + (b[0] - 3) + '" y="' + (b[1] - b[2] - 4) + '" width="6" height="5" rx="1" fill="#C9A646"/>' +
+                '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#E2B53F"/>' +
+                '<circle cx="' + (b[0] - b[2] / 3) + '" cy="' + (b[1] - b[2] / 3) + '" r="' + (b[2] / 3.5) + '" fill="rgba(255,255,255,.55)"/>';
+        });
+        box.appendChild(svgEl(m, '0 0 340 200'));
+        h.insertBefore(box, h.firstChild);
+    }
+
     function sparkles() {
         var h = hero();
         if (!h) return;
@@ -117,8 +162,8 @@
         var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, stars = [];
         function size() {
             W = h.clientWidth; H = h.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            var n = W < 700 ? 16 : 34; stars = [];
-            for (var i = 0; i < n; i++) stars.push({ x: (W < 700 ? 0 : W * .6) + Math.random() * (W < 700 ? W : W * .4), y: Math.random() * H, r: 1.5 + Math.random() * 3.5,
+            var n = W < 700 ? 7 : 34; stars = [];
+            for (var i = 0; i < n; i++) stars.push({ x: (W < 700 ? W * .84 : W * .6) + Math.random() * (W < 700 ? W * .16 : W * .4), y: Math.random() * H, r: 1.5 + Math.random() * 3.5,
                 p: Math.random() * 6.28, s: .6 + Math.random() * 1.2, gold: Math.random() < .7 });
         }
         function star(x, y, r, a, gold) {
@@ -158,6 +203,7 @@
         if (HOLIDAY.garland) garland();
         if (HOLIDAY.bow) bow();
         if (HOLIDAY.ornaments) ornaments();
+        if (HOLIDAY.sprig) sprig();
         if (HOLIDAY.sparkles) sparkles();
         if (HOLIDAY.greeting) greeting();
     }
