@@ -68,7 +68,7 @@ ${ind(16)}<button type="button" class="carousel-btn carousel-next" data-carousel
         'client-strip': CLIENTS.map((c) => {
             const f = logoFile(c.slug);
             const mark = f ? `<img src="${rootRel}${f}" alt="${esc(c.name)} logo" loading="lazy" width="200" height="80">` : `<span class="client-mark" aria-hidden="true">${esc(initials(c.name))}</span>`;
-            return `${ind(20)}<li class="client-logo">${mark}<span class="client-name">${esc(c.name)}</span><small>${esc(c.cities.length > 2 ? `${c.cities.length + (c.extra || []).length} ${lang === 'es' ? 'sedes en MA y NH' : 'locations in MA & NH'}` : c.cities.join(' · '))}</small></li>`;
+            return `${ind(20)}<li class="client-logo">${mark}<span class="client-name">${esc(c.name)}</span><small>${esc(lang === 'es' ? c.typeEs : c.typeEn)}</small></li>`;
         }).join('\n'),
 
         'footer-areas': `${ind(12)}<p><strong>${lang === 'es' ? 'Atendemos' : 'Serving'}:</strong> ${CITY_LIST.map((c) => `<a href="service-areas/${citySlug(c)}/">${esc(c.name)}, ${c.state}</a>`).join(' · ')}</p>`,

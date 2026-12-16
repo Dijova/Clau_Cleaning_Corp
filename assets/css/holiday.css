@@ -1,0 +1,38 @@
+/* Holiday theme (temporary) — loaded by assets/js/holiday.js only inside the holiday dates. */
+:root { --hol-gold: #E2B53F; --hol-red: #B3262E; }
+
+/* Garland under the header */
+.hol-garland { position: absolute; left: 0; right: 0; top: calc(100% - 6px); height: 34px; pointer-events: none; overflow: hidden; }
+.hol-garland svg { display: block; width: 100%; height: 34px; }
+.hol-bulb { animation: hol-twinkle 2.4s ease-in-out infinite; }
+.hol-bulb.d1 { animation-delay: .8s; } .hol-bulb.d2 { animation-delay: 1.6s; }
+@keyframes hol-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Gold bow on the Free Quote button */
+.hol-bow-host { position: relative; overflow: visible; }
+.hol-bow { position: absolute; width: 42px; height: 31px; top: -17px; left: 50%; margin-left: -21px; pointer-events: none; }
+
+/* Hanging ornaments in the hero */
+.hol-ornaments { position: absolute; inset: var(--header-h) 0 0 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.hol-orn { position: absolute; top: 0; width: 58px; transform-origin: 50% 0; animation: hol-swing 4.5s ease-in-out infinite alternate; }
+.hol-orn svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes hol-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+/* Gold sparkles in the hero */
+.hol-sparkles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* Greeting pill in the hero */
+.hol-greeting { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.1rem; padding: .45rem 1rem .45rem .55rem;
+    border: 1.5px solid rgba(226,181,63,.75); border-radius: 999px; color: #FBE7B0; font-size: .92rem; font-weight: 600; background: rgba(10,42,25,.35); }
+.hol-greeting svg { width: 22px; height: 22px; flex: none; }
+
+.hero .container, .page-hero .container { position: relative; z-index: 1; }
+
+@media (max-width: 760px) {
+    .hol-orn { width: 38px; }
+    .hol-orn.hide-sm { display: none; }
+    .hol-greeting { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hol-bulb, .hol-orn { animation: none; }
+}

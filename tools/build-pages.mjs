@@ -191,12 +191,11 @@ const clientCard = (lang, c, rootRel, home, { showCities = true, city = null } =
         ? `<a href="${home}service-areas/${citySlug(cityByLabel[l])}/">${esc(l)}</a>`
         : esc(l)));
     let all = [...inList, ...(c.extra || []).map(esc)];
-    // On a city page, a client with many locations shows that city plus a count.
-    if (city && all.length > 3) {
-        const i = c.cities.indexOf(label(city));
-        const rest = all.length - (i >= 0 ? 1 : 0);
-        const more = lang === 'es' ? `+${rest} sedes más en MA y NH` : `+${rest} more locations in MA & NH`;
-        all = i >= 0 ? [inList[i], more] : [more];
+    // Clients with many sites: no per-site list or count (the client asked not to publish a number).
+    if (all.length > 3) {
+        const i = city ? c.cities.indexOf(label(city)) : -1;
+        const multi = lang === 'es' ? 'Varias sedes en MA y NH' : 'Multiple sites in MA & NH';
+        all = i >= 0 ? [inList[i], multi] : [multi];
     }
     return `<li class="client-card">
                         <div class="client-card-logo">${logo(c, rootRel)}</div>
