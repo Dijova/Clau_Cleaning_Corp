@@ -2,7 +2,7 @@
    Preview a look with ?holiday=garland,bow,ornaments,sprig,sparkles,greeting,bokeh,tree,swag (or ?holiday=off). */
 (function () {
     'use strict';
-    var HOLIDAY = { from: '2026-12-01', until: '2027-01-07', garland: false, bow: true, ornaments: false, sprig: false, sparkles: false, greeting: false, bokeh: true, tree: false, swag: false };
+    var HOLIDAY = { from: '2026-12-01', until: '2027-01-07', garland: false, bow: true, ornaments: false, sprig: false, sparkles: false, greeting: true, bokeh: true, tree: false, swag: true };
     var KEYS = ['garland', 'bow', 'ornaments', 'sprig', 'sparkles', 'greeting', 'bokeh', 'tree', 'swag'];
 
     var q = new URLSearchParams(location.search).get('holiday');
