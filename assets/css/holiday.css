@@ -22,6 +22,31 @@
 .hol-sprig { position: absolute; top: var(--header-h); right: 0; width: min(440px, 36vw); pointer-events: none; z-index: 0; }
 .hol-sprig svg { display: block; width: 100%; height: auto; }
 
+/* Golden bokeh */
+.hol-bokeh { filter: blur(1.5px); }
+
+/* Gold line-art tree */
+.hol-tree { position: absolute; right: 7%; bottom: 8%; width: min(300px, 24vw); pointer-events: none; z-index: 0; }
+.hol-tree svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hol-tree-line { stroke-dasharray: 900; stroke-dashoffset: 900; animation: hol-draw 3.2s ease-out forwards; }
+.hol-tree-line.l2 { animation-delay: .9s; animation-duration: 3.6s; }
+.hol-tree-line.l3 { animation-delay: .4s; }
+@keyframes hol-draw { to { stroke-dashoffset: 0; } }
+.hol-light { opacity: 0; animation: hol-light-in .6s ease-out 3.2s forwards, hol-glow 2.6s ease-in-out 3.8s infinite; }
+.hol-light.d1 { animation-delay: 3.5s, 4.6s; } .hol-light.d2 { animation-delay: 3.8s, 5.3s; }
+@keyframes hol-light-in { to { opacity: 1; } }
+@keyframes hol-glow { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.hol-star { opacity: 0; transform-origin: 100px 26px; animation: hol-star-in .8s ease-out 2.6s forwards; }
+.hol-star-glow { opacity: 0; animation: hol-star-pulse 3s ease-in-out 3s infinite; }
+@keyframes hol-star-in { from { opacity: 0; transform: scale(.4) rotate(-40deg); } to { opacity: 1; transform: none; } }
+@keyframes hol-star-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* Fairy-light swags across the top of the hero */
+.hol-swag { position: absolute; top: var(--header-h); left: 0; right: 0; pointer-events: none; z-index: 0; }
+.hol-swag svg { display: block; }
+.hol-fairy { animation: hol-glow 3s ease-in-out infinite; }
+.hol-fairy.d1 { animation-delay: 1s; } .hol-fairy.d2 { animation-delay: 2s; }
+
 /* Gold sparkles in the hero */
 .hol-sparkles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
@@ -35,9 +60,12 @@
 @media (max-width: 760px) {
     .hol-orn { width: 38px; }
     .hol-sprig { display: none; }
+    .hol-tree { width: 190px; right: -18px; bottom: auto; top: calc(var(--header-h) + 150px); opacity: .32; }
     .hol-orn.hide-sm { display: none; }
     .hol-greeting { font-size: .82rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .hol-bulb, .hol-orn { animation: none; }
+    .hol-bulb, .hol-orn, .hol-fairy, .hol-star-glow { animation: none; }
+    .hol-tree-line { animation: none; stroke-dashoffset: 0; }
+    .hol-light, .hol-star { animation: none; opacity: 1; }
 }
