@@ -470,6 +470,7 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 <html lang="${lang}">
 <head>
     <meta charset="UTF-8">
+    <meta name="google-site-verification" content="YAO65_wz_TzB-CmBXUg7RpQFd5A7VLxJ2Vk0BPEt5KQ" />
     <meta name="robots" content="noindex">
     <title>Clau Cleaning Corp</title>
     <link rel="canonical" href="${target}">
