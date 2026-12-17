@@ -102,7 +102,7 @@ ${JSON.stringify(jsonld, null, 2)}
     </script>
     <script src="${root}assets/js/analytics.js" defer></script>${motion}
     <script src="${root}assets/js/main.js" defer></script>
-    <script src="${root}assets/js/holiday.js" defer></script>
+    <script src="${root}assets/js/holiday.js?v=20261217" defer></script>
 </head>
 
 <body class="${bodyClass}">

@@ -79,7 +79,7 @@
         b.appendChild(s);
     }
 
-    function hero() { return document.querySelector('.hero, .page-hero'); }
+    function hero() { return document.querySelector('.hero, .page-hero, .svc-hero'); }
 
     function ornaments() {
         var h = hero();
